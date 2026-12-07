@@ -45,7 +45,7 @@ Prowadzenie projektu inwestycyjnego oznacza zwykle dziesiątki plików: osobny b
 - **Kierownicy działów technicznych, produkcji i PMO**, którzy chcą w kilka sekund porównać kondycję całego portfela projektów bez przeklikiwania się przez ciężkie systemy korporacyjne.
 - **Zespoły pracujące w oparciu o otwartą metodykę PM² i bramki decyzyjne (Stage-Gate)**, ceniące gotową, spójną dokumentację od Uzasadnienia Biznesowego po Raport Końcowy.
 
-> **Szybki start:** Pobierz `StrataPM_Setup_v2.0.exe` z sekcji **[Releases](https://github.com/TWOJ_LOGIN/StrataPM/releases/latest)**, zainstaluj bez uprawnień administratora i załóż pierwszy projekt w niecałą minutę.
+> **Szybki start:** Pobierz `StrataPM_Setup_v2.0.exe` z sekcji **[Releases](https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/releases/tag/2.0.0)**, zainstaluj bez uprawnień administratora i załóż pierwszy projekt w niecałą minutę.
 
 ### Główne funkcjonalności
 
@@ -68,7 +68,7 @@ Prowadzenie projektu inwestycyjnego oznacza zwykle dziesiątki plików: osobny b
 
 Wymagany jest **Windows 10 lub 11 (64-bit)** oraz **Microsoft Edge WebView2 Runtime** (standardowo obecny w aktualnym systemie Windows). Instalator publikuje aplikację jako samodzielną (*self-contained*), więc nie wymaga oddzielnej instalacji .NET 8 Desktop Runtime. Przy uruchamianiu kompilacji niesamodzielnej potrzebny jest również .NET 8 Desktop Runtime.
 
-1. Pobierz `StrataPM_Setup_v2.0.exe` z sekcji **[Releases](https://github.com/TWOJ_LOGIN/StrataPM/releases/latest)**.
+1. Pobierz `StrataPM_Setup_v2.0.exe` z sekcji **[Releases](https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/releases/tag/2.0.0)**.
 2. Przed uruchomieniem porównaj sumę SHA-256 pobranego pliku z sumą publikowaną przy wydaniu. W PowerShell obliczysz ją poleceniem:
 
    ```powershell
@@ -81,8 +81,8 @@ Wymagany jest **Windows 10 lub 11 (64-bit)** oraz **Microsoft Edge WebView2 Runt
 
 Plik instalatora `StrataPM_Setup_v2.0.exe` został przeskanowany w usłudze **VirusTotal** przed publikacją wydania:
 
-- **Raport VirusTotal (`StrataPM_Setup_v2.0.exe`):** [Zobacz raport skanowania](https://www.virustotal.com/gui/file/WKLEJ_LINK_LUB_HASH_SHA256)
-- **SHA-256:** `WKLEJ_SUME_SHA256_INSTALATORA`
+- **Raport VirusTotal (`StrataPM_Setup_v2.0.exe`):** [Zobacz raport skanowania](https://www.virustotal.com/gui/file/718a3ba6e6a2ed0d021d1e1e924eaef4bf9db61d29245945c5dc1ab60910794b?nocache=1)
+- **SHA-256:** `718a3ba6e6a2ed0d021d1e1e924eaef4bf9db61d29245945c5dc1ab60910794b`
 
 Aplikacja nie posiada obecnie komercyjnego certyfikatu Code Signing, dlatego Windows SmartScreen może wyświetlić ostrzeżenie (*„Nieznany wydawca”*), a pojedyncze silniki heurystyczne w VirusTotal mogą sporadycznie zgłaszać fałszywe alarmy (*false positives*) typowe dla niepodpisanych instalatorów Inno Setup / .NET. Po zweryfikowaniu źródła, raportu VirusTotal i zgodności sumy SHA-256 wybierz **Więcej informacji → Uruchom mimo to** (*More info → Run anyway*).
 
@@ -173,7 +173,7 @@ Delivering a capital investment project usually means juggling a budget workbook
 - **Engineering Managers, Operations Leaders & PMO Leads** who need an instant portfolio-wide view without deploying heavy enterprise software.
 - **Teams following the open PM² methodology and Stage-Gate governance**, looking for consistent, versioned project documentation from Business Case to Project-End Report.
 
-> **Quick start:** Download `StrataPM_Setup_v2.0.exe` from **[Releases](https://github.com/TWOJ_LOGIN/StrataPM/releases/latest)**, install without administrator privileges, and set up your first project in under a minute.
+> **Quick start:** Download `StrataPM_Setup_v2.0.exe` from **[Releases](https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/releases/tag/2.0.0)**, install without administrator privileges, and set up your first project in under a minute.
 
 ### Key Features
 
@@ -196,7 +196,7 @@ Delivering a capital investment project usually means juggling a budget workbook
 
 Requires **Windows 10 or 11 (x64)** and **Microsoft Edge WebView2 Runtime** (preinstalled on modern Windows). The installer packages the application as *self-contained*, so a separate .NET 8 Desktop Runtime installation is not required. Running a framework-dependent build additionally requires .NET 8 Desktop Runtime.
 
-1. Download `StrataPM_Setup_v2.0.exe` from **[Releases](https://github.com/TWOJ_LOGIN/StrataPM/releases/latest)**.
+1. Download `StrataPM_Setup_v2.0.exe` from **[Releases](https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/releases/tag/2.0.0)**.
 2. Before running the installer, verify its SHA-256 checksum against the hash published with the release. In PowerShell:
 
    ```powershell
@@ -209,8 +209,8 @@ Requires **Windows 10 or 11 (x64)** and **Microsoft Edge WebView2 Runtime** (pre
 
 The `StrataPM_Setup_v2.0.exe` installer has been scanned with **VirusTotal** prior to release:
 
-- **VirusTotal Report (`StrataPM_Setup_v2.0.exe`):** [View scan report](https://www.virustotal.com/gui/file/PASTE_LINK_OR_SHA256_HASH)
-- **SHA-256:** `PASTE_INSTALLER_SHA256_HASH`
+- **VirusTotal Report (`StrataPM_Setup_v2.0.exe`):** [View scan report](https://www.virustotal.com/gui/file/718a3ba6e6a2ed0d021d1e1e924eaef4bf9db61d29245945c5dc1ab60910794b?nocache=1)
+- **SHA-256:** `718a3ba6e6a2ed0d021d1e1e924eaef4bf9db61d29245945c5dc1ab60910794b`
 
 Because the application is currently distributed without a commercial Code Signing certificate, Windows SmartScreen may show an *"Unknown publisher"* warning, and occasional heuristic engines on VirusTotal may flag false positives common to unsigned Inno Setup / .NET binaries. After verifying the download source, the VirusTotal report, and the SHA-256 checksum, select **More info → Run anyway**.
 
