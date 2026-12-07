@@ -21,8 +21,11 @@
 
 <br/>
 
-<!-- OPCJONALNIE: dodaj zrzut ekranu Executive Dashboardu (np. docs/screenshots/dashboard.png) i odkomentuj poniższą linię -->
-<!-- <img src="docs/screenshots/dashboard.png" alt="StrataPM — Executive Dashboard" width="900" /> -->
+<img src="docs/screenshots/StartScreen.png" alt="StrataPM — OnePager" width="900" />
+
+| Portfolio Overview | CAPEX Budget Control (CBS) |
+| :---: | :---: |
+| <img src="docs/screenshots/executivedashboard.png" alt="StrataPM — Executive Dashboard" width="440" /> | <img src="docs/screenshots/budgetdashboard.png" alt="StrataPM — Budget CBS" width="440" /> |
 
 </div>
 
