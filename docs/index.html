@@ -1,18 +1,651 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PM2Vault – Free Offline PM² Project Management Software</title>
-  <meta name="description" content="Free offline-first Windows desktop application for PM² project management methodology. Business Case, Charter, RAID logs, Budget, and PDF reports.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrataPM v2.0 – Free Offline CAPEX &amp; PM² Project Governance Software</title>
+  <meta name="description" content="StrataPM v2.0 by PM Engineering Tools – darmowa aplikacja desktopowa offline (Windows) do kontroli projektów inwestycyjnych CAPEX i metodyki PM². Budżet CBS, RAID, Stage-Gate i raporty PDF A3." />
+  <meta name="keywords" content="StrataPM, PM2, PM² methodology, CAPEX project management, offline project management Windows, CBS budget control, RAID log, Stage-Gate, freeware, PM Engineering Tools" />
+  <meta name="author" content="Michał Dębek – PM Engineering Tools" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="StrataPM v2.0 – Clear CAPEX &amp; PM² Project Governance" />
+  <meta property="og:description" content="Free, 100% offline Windows desktop app for CAPEX &amp; PM² project management: Boardroom One-Pager, CBS Budget Control, RAID Logs, Stage-Gate &amp; A3 PDF reports." />
+  <meta property="og:image" content="screenshots/StartScreen.png" />
+
+  <!-- Schema.org JSON-LD for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "StrataPM",
+    "softwareVersion": "2.0",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "BusinessApplication",
+    "description": "Free offline-first Windows desktop application for CAPEX and PM² project governance, featuring Boardroom One-Pager, CBS budget control, RAID logs, Stage-Gate reviews, and A3 PDF reporting.",
+    "author": {
+      "@type": "Person",
+      "name": "Michał Dębek"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "PM Engineering Tools"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "downloadUrl": "https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/releases/tag/2.0.0"
+  }
+  </script>
+
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
-    .btn { display: inline-block; padding: 12px 24px; background: #0969da; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold; }
+    :root {
+      --navy: #1e3a8a;
+      --navy-hover: #172554;
+      --teal: #0f766e;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --green: #15803d;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Lato", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--slate-900);
+      background: var(--slate-50);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      background: var(--white);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin: 0 0 12px;
+      color: var(--slate-900);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--slate-700);
+      margin: 4px 0;
+      font-weight: 600;
+    }
+
+    .byline {
+      color: var(--slate-600);
+      font-style: italic;
+      margin: 12px 0 20px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 20px 0 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+      border-radius: 4px;
+    }
+
+    .badge-version { background: var(--navy); }
+    .badge-win { background: var(--teal); }
+    .badge-offline { background: var(--slate-700); }
+    .badge-lang { background: var(--slate-600); }
+    .badge-license { background: var(--green); }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 13px 26px;
+      background: var(--navy);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover { background: var(--navy-hover); }
+
+    .btn-secondary {
+      display: inline-block;
+      padding: 11px 18px;
+      background: var(--slate-100);
+      color: var(--slate-900);
+      text-decoration: none;
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn-secondary:hover { background: var(--slate-200); }
+
+    /* Screenshots */
+    .hero-img {
+      width: 100%;
+      max-width: 900px;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      margin-bottom: 20px;
+    }
+
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .screen-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .screen-card figcaption {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 8px;
+    }
+
+    .screen-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+    }
+
+    /* Sections */
+    section {
+      padding-top: 40px;
+      margin-top: 40px;
+      border-top: 2px solid var(--slate-200);
+    }
+
+    h2 {
+      font-size: 1.85rem;
+      color: var(--navy);
+      margin: 0 0 16px;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      color: var(--slate-900);
+      margin: 28px 0 12px;
+    }
+
+    h4 {
+      font-size: 1.05rem;
+      color: var(--slate-700);
+      margin: 20px 0 8px;
+    }
+
+    p { margin: 0 0 14px; }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+
+    li { margin-bottom: 8px; }
+
+    a { color: var(--navy); }
+
+    /* Feature 2x2 Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 20px 0 24px;
+    }
+
+    .card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--slate-900);
+      font-size: 1.02rem;
+    }
+
+    /* Callout / Blockquote */
+    blockquote {
+      margin: 20px 0;
+      padding: 14px 18px;
+      background: #eff6ff;
+      border-left: 4px solid var(--navy);
+      border-radius: 0 6px 6px 0;
+      color: var(--slate-900);
+    }
+
+    /* Code */
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--slate-100);
+      padding: 2px 6px;
+      border-radius: 4px;
+      word-break: break-all;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px 16px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 12px 0 18px;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      word-break: normal;
+    }
+
+    /* Details */
+    details {
+      margin-top: 24px;
+      padding: 14px 18px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    details[open] summary {
+      margin-bottom: 14px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--slate-200);
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--slate-600);
+    }
+
+    @media (max-width: 720px) {
+      .container { padding: 24px 16px 48px; }
+      .hero h1 { font-size: 2rem; }
+      .screens-grid, .cards-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <h1>PM2Vault</h1>
-  <p>Free, offline-first desktop application for managing projects using the PM² methodology.</p>
-  <p><a class="btn" href="https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/releases/latest">Download for Windows</a></p>
+  <main class="container">
+    <header class="hero">
+      <h1>StrataPM v2.0</h1>
+      <p class="subtitle">Przejrzysta kontrola projektów inwestycyjnych (CAPEX) — od pomysłu po zamknięcie.</p>
+      <p class="subtitle">Clear CAPEX &amp; Project Governance — from business case to final handover.</p>
+      <p class="byline">by <strong>PM Engineering Tools</strong></p>
+
+      <div class="badges">
+        <span class="badge badge-version">Version 2.0</span>
+        <span class="badge badge-win">Windows 10 / 11</span>
+        <span class="badge badge-offline">100% Offline · No Cloud</span>
+        <span class="badge badge-lang">Interface: PL | EN</span>
+        <span class="badge badge-license">License: Freeware</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn-primary" href="https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/releases/tag/2.0.0">Pobierz / Download StrataPM v2.0 (Windows)</a>
+        <a class="btn-secondary" href="#polski">Polski</a>
+        <a class="btn-secondary" href="#english">English</a>
+        <a class="btn-secondary" href="https://github.com/PaisenPaisen/StrataPM-release-v2.0.0">GitHub Repo</a>
+      </div>
+
+      <img class="hero-img" src="screenshots/StartScreen.png" alt="StrataPM — OnePager" />
+
+      <div class="screens-grid">
+        <figure class="screen-card" style="margin:0;">
+          <figcaption>Portfolio Overview</figcaption>
+          <img src="screenshots/executivedashboard.png" alt="StrataPM — Executive Dashboard" />
+        </figure>
+        <figure class="screen-card" style="margin:0;">
+          <figcaption>CAPEX Budget Control (CBS)</figcaption>
+          <img src="screenshots/budgetdashboard.png" alt="StrataPM — Budget CBS" />
+        </figure>
+      </div>
+    </header>
+
+    <!-- POLSKI -->
+    <section id="polski" lang="pl">
+      <h2>Polski</h2>
+
+      <h3>Koniec z rozproszonymi arkuszami Excela i ręcznym sklejaniem raportów dla zarządu</h3>
+      <p>
+        Prowadzenie projektu inwestycyjnego oznacza zwykle dziesiątki plików: osobny budżet w Excelu, rejestr ryzyk na dysku sieciowym, wnioski o zmianę w mailach i comiesięczną walkę o spójny slajd na komitet sterujący. <strong>StrataPM</strong> zbiera cały cykl życia inwestycji w jednym, uporządkowanym programie na Twój komputer — opartym na otwartej metodyce <strong>PM²</strong> i zasadach <em>Management by Exception</em>, gotowym do pracy od razu po instalacji, bez zakładania kont, abonamentów i wysyłania wrażliwych danych firmy do chmury.
+      </p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <strong>Przegląd zarządczy w 10 sekund</strong>
+          Jeden czytelny ekran (<em>Boardroom One-Pager</em>) od razu pokazuje kondycję projektu, kluczowe ryzyka, otwarte blokady i najbliższe kamienie milowe — z eksportem do gotowego wydruku PDF A3.
+        </div>
+        <div class="card">
+          <strong>Realna kontrola budżetu CAPEX</strong>
+          Planuj koszty w czytelnej strukturze budżetu (CBS), śledź wykonanie miesiąc po miesiącu i kontroluj tempo zużycia rezerwy, zanim przekroczenia zaskoczą zarząd.
+        </div>
+        <div class="card">
+          <strong>Porządek w decyzjach i zmianach</strong>
+          Każda zmiana zakresu, problem, akcja i formalna decyzja mają swoją historię, odpowiedzialnego właściciela i wyraźny ślad — wiesz dokładnie, <em>dlaczego</em> projekt wygląda dziś tak, a nie inaczej.
+        </div>
+        <div class="card">
+          <strong>Pełna prywatność i praca offline</strong>
+          Żadnych serwerów zewnętrznych i logowania. Twoje projekty, kwoty i raporty zostają wyłącznie na Twoim dysku w jednej bazie SQLite, z automatycznymi kopiami zapasowymi przy każdym uruchomieniu.
+        </div>
+      </div>
+
+      <p><strong>Dla kogo powstał StrataPM?</strong></p>
+      <ul>
+        <li><strong>Kierownicy projektów inwestycyjnych i inżynieryjnych (CAPEX)</strong>, którzy potrzebują lekkiego, konkretnego narzędzia wspierającego codzienną kontrolę harmonogramu, kosztów i zmian.</li>
+        <li><strong>Kierownicy działów technicznych, produkcji i PMO</strong>, którzy chcą w kilka sekund porównać kondycję całego portfela projektów bez przeklikiwania się przez ciężkie systemy korporacyjne.</li>
+        <li><strong>Zespoły pracujące w oparciu o otwartą metodykę PM² i bramki decyzyjne (Stage-Gate)</strong>, ceniące gotową, spójną dokumentację od Uzasadnienia Biznesowego po Raport Końcowy.</li>
+      </ul>
+
+      <blockquote>
+        <strong>Szybki start:</strong> Pobierz <code>StrataPM_Setup_v2.0.exe</code> z sekcji <a href="https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/releases/tag/2.0.0"><strong>Releases</strong></a>, zainstaluj bez uprawnień administratora i załóż pierwszy projekt w niecałą minutę.
+      </blockquote>
+
+      <h3>Główne funkcjonalności</h3>
+      <ul>
+        <li><strong>Start Hub i Management by Exception</strong>: ostatnie projekty, schemat czterech faz PM² i operacyjny przewodnik „Zarządzanie przez wyjątki”; ekran startowy można włączyć lub wyłączyć w Ustawieniach.</li>
+        <li><strong>Zarządczy widok portfela i CAPEX roczny</strong>: wyszukiwanie, filtrowanie i archiwizacja projektów oraz agregacja aktywnych projektów osobno dla każdej waluty, bez mieszania walut. Widok obejmuje rozkład RAG, liczbę eskalacji, roczny CAPEX oraz PDF Portfela A3 Landscape; większe zestawienia mogą zająć więcej niż jedną stronę. Nowy projekt otrzymuje szkic Project Charter v1.</li>
+        <li><strong>Executive Dashboard — Boardroom One-Pager</strong>: widok do 10-sekundowego przeglądu zarządczego z paskiem faz PM², dynamicznym paskiem eskalacji, deltą i trendem RAG względem poprzedniego zamrożonego przeglądu lub raportu, kontrolą budżetu i rezerwy, lejkiem zmian (CR), najważniejszymi ryzykami z EMV, otwartymi problemami (ISS) i Radarem Kamieni Milowych. Umożliwia przejście do modułów i eksport PDF A3 Landscape.</li>
+        <li><strong>Bramki decyzyjne Stage-Gate (FEL)</strong>: przed przejściem do następnej fazy sprawdzana jest gotowość artefaktów inicjowania i planowania, w tym planu budżetu, brak otwartych problemów krytycznych oraz obecność raportu końcowego przed zamykaniem (wystarcza szkic). Niespełnione warunki można świadomie pominąć (<em>override</em>) z wymaganym uzasadnieniem i opcjonalnie powiązać decyzję <code>DEC-</code>. Historia obejmuje fazy i odstępstwa; przejście oraz przegląd są zapisywane w jednej transakcji.</li>
+        <li><strong>Ważność Business Case</strong>: automatyczne porównanie <em>Target CAPEX</em> i <em>Target Go-Live</em> z prognozą EAC i harmonogramem pokazuje status Aktualny, Zagrożony lub Wymaga rewalidacji.</li>
+        <li><strong>Budżet i kontrola kosztów (CBS)</strong>: struktura CBS, planowanie miesięczne z walidacją sum, wydzielona rezerwa budżetowa (<em>Contingency</em>) i kontrola tempa jej spalania. Przeglądy wykonania zestawiają procent postępu rzeczowego i finansowego oraz Bazę Pierwotną z Aktualną; wspólna skala waluty, np. <code>PLN</code> / <code>kPLN</code>, obejmuje tabele CBS, statusową i historię przeglądów.</li>
+        <li><strong>Rejestr RAID i kontrola zmian</strong>:
+          <ul>
+            <li><strong>Ryzyka</strong>: ocena punktowa i opcjonalna wycena EMV w zestawieniu z pozostałą rezerwą; materializacja ryzyka do problemu z poziomu rejestru, z potwierdzeniem.</li>
+            <li><strong>Problemy (<code>ISS-</code>), akcje i decyzje (<code>DEC-</code>)</strong>: śledzenie blokad, terminów i formalnych rozstrzygnięć; zmiany decyzji zachowują historię wersji.</li>
+            <li><strong>Zmiany (<code>CR-</code>)</strong>: wpływ kosztowy i terminowy, <em>Pending Exposure</em>, pasek statusów oraz powiązania z ryzykami i decyzjami widoczne w rejestrach.</li>
+          </ul>
+        </li>
+        <li><strong>Dokumenty PM² i raportowanie</strong>: Project Charter, Business Case, Project Handbook i Work Plan obsługują cykl szkic → zamrożenie (SHA-256) → nowa wersja. Raporty okresowe i raport końcowy umożliwiają edycję szkicu, zamrożenie i eksport; raport okresowy pokazuje uporządkowane podsumowanie budżetu i boks ważności Business Case. Raporty okresowe tworzy się osobno dla kolejnych okresów; interfejs nie tworzy nowej wersji raportu końcowego. Wydruki QuestPDF są przygotowywane w formacie A3 Landscape z fontem Lato; część dokumentów korzysta również z fontów systemu Windows.</li>
+        <li><strong>Governance i role</strong>: zarządzanie rolami i kamieniami milowymi projektu oraz osobny wydruk Governance.</li>
+      </ul>
+
+      <blockquote>
+        <strong>Uwaga o integralności:</strong> Pieczęć SHA-256 wykrywa zmianę treści względem zapisanego skrótu, ale nie jest podpisem cyfrowym — osoba mająca dostęp do bazy może zmienić dane i ponownie obliczyć skrót. Zamrożenie dokumentu planowania nie oznacza jego zatwierdzenia.
+      </blockquote>
+
+      <h3>Instalacja i bezpieczeństwo</h3>
+      <p>
+        Wymagany jest <strong>Windows 10 lub 11 (64-bit)</strong> oraz <strong>Microsoft Edge WebView2 Runtime</strong> (standardowo obecny w aktualnym systemie Windows). Instalator publikuje aplikację jako samodzielną (<em>self-contained</em>), więc nie wymaga oddzielnej instalacji .NET 8 Desktop Runtime. Przy uruchamianiu kompilacji niesamodzielnej potrzebny jest również .NET 8 Desktop Runtime.
+      </p>
+      <ol>
+        <li>Pobierz <code>StrataPM_Setup_v2.0.exe</code> z sekcji <a href="https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/releases/tag/2.0.0"><strong>Releases</strong></a>.</li>
+        <li>Przed uruchomieniem porównaj sumę SHA-256 pobranego pliku z sumą publikowaną przy wydaniu. W PowerShell obliczysz ją poleceniem:
+          <pre><code>Get-FileHash .\StrataPM_Setup_v2.0.exe -Algorithm SHA256</code></pre>
+        </li>
+        <li>Uruchom instalator, zaakceptuj licencję i postępuj zgodnie z instrukcjami. Instalacja domyślnie nie wymaga uprawnień administratora. Wybierz lokalny folder danych poza synchronizacją w chmurze; domyślnie jest to <code>%LocalAppData%\PM2Vault</code>.</li>
+      </ol>
+
+      <h4>Skanowanie bezpieczeństwa (VirusTotal) i Windows SmartScreen</h4>
+      <p>Plik instalatora <code>StrataPM_Setup_v2.0.exe</code> został przeskanowany w usłudze <strong>VirusTotal</strong> przed publikacją wydania:</p>
+      <ul>
+        <li><strong>Raport VirusTotal (<code>StrataPM_Setup_v2.0.exe</code>):</strong> <a href="https://www.virustotal.com/gui/file/718a3ba6e6a2ed0d021d1e1e924eaef4bf9db61d29245945c5dc1ab60910794b?nocache=1" target="_blank" rel="noopener">Zobacz raport skanowania</a></li>
+        <li><strong>SHA-256:</strong> <code>718a3ba6e6a2ed0d021d1e1e924eaef4bf9db61d29245945c5dc1ab60910794b</code></li>
+      </ul>
+      <p>
+        Aplikacja nie posiada obecnie komercyjnego certyfikatu Code Signing, dlatego Windows SmartScreen może wyświetlić ostrzeżenie (<em>„Nieznany wydawca”</em>), a pojedyncze silniki heurystyczne w VirusTotal mogą sporadycznie zgłaszać fałszywe alarmy (<em>false positives</em>) typowe dla niepodpisanych instalatorów Inno Setup / .NET. Po zweryfikowaniu źródła, raportu VirusTotal i zgodności sumy SHA-256 wybierz <strong>Więcej informacji → Uruchom mimo to</strong> (<em>More info → Run anyway</em>).
+      </p>
+
+      <h3>Dane lokalne i kopie zapasowe</h3>
+      <p>
+        Istniejąca baza SQLite jest automatycznie rozszerzana w sposób wstecznie kompatybilny i idempotentny, bez usuwania danych. Przy uruchomieniu aplikacja kopiuje istniejącą bazę do podfolderu <code>Backups</code> wybranego katalogu danych (maksymalnie siedem kopii); baza nie jest usuwana przy odinstalowaniu. Regularnie wykonuj własne kopie zapasowe. Można je przechowywać w OneDrive, ale bieżącą bazę należy trzymać poza synchronizowanym folderem i nie otwierać jednocześnie na różnych komputerach. OneDrive nie zapewnia współedycji aplikacji.
+      </p>
+      <p>
+        Ustawienia pokazują bazę, kopie, wersję i licencje oraz umożliwiają wybór języka i katalogu danych. Nowy katalog jest zapisywany w <code>settings.json</code> i obowiązuje po restarcie; istniejące dane nie są automatycznie przenoszone. Treści użytkownika, wartości w bazie i pieczęcie integralności nie są automatycznie tłumaczone. Błędy odczytu i zapisu ustawień są kierowane do <code>System.Diagnostics.Trace</code>.
+      </p>
+
+      <h3>Licencja i zastrzeżenia</h3>
+      <p>
+        StrataPM jest udostępniany jako <strong>Freeware (EULA)</strong>: bezpłatnie do użytku prywatnego, edukacyjnego i komercyjnego, bez prawa do odsprzedaży lub modyfikacji plików binarnych. Szczegółowe warunki, w tym zasady bezpłatnej redystrybucji, zawiera <a href="https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/blob/main/LICENSE.txt">LICENSE.txt</a>. Informacje o licencjach składników zewnętrznych znajdują się w <a href="https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/blob/main/THIRD-PARTY-NOTICES.txt">THIRD-PARTY-NOTICES.txt</a>.
+      </p>
+
+      <h4>Nota dotycząca metodyki PM²</h4>
+      <p>
+        Atrybucja: <em>PM² Project Management Methodology Guide</em>, Komisja Europejska (European Commission), © Unia Europejska (European Union). Materiały metodyki PM² są udostępniane na licencji <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Uznanie autorstwa 4.0 Międzynarodowa (CC BY 4.0)</a>. StrataPM jest niezależnym produktem <strong>PM Engineering Tools</strong>; nie jest powiązany z Unią Europejską, Komisją Europejską ani CoEPM², ani przez nie zatwierdzony lub sponsorowany.
+      </p>
+      <p>Oprogramowanie jest dostarczane bez gwarancji, zgodnie z warunkami EULA.</p>
+
+      <h3>Kontakt</h3>
+      <p>Błędy i pytania można zgłaszać pod adresem <a href="mailto:pm2vault@outlook.com">pm2vault@outlook.com</a>.</p>
+
+      <details>
+        <summary>Informacje techniczne, style UI i budowanie ze źródeł (dla deweloperów)</summary>
+        <h4>Stack i budowanie</h4>
+        <p>Stack: .NET 8, WPF, Blazor Hybrid (<code>BlazorWebView</code>), Tailwind CSS, Entity Framework Core, SQLite, QuestPDF i Inno Setup 6. Do budowania i uruchamiania testów wymagane są Windows oraz .NET SDK 8. W katalogu głównym repozytorium wykonaj:</p>
+        <pre><code>powershell -ExecutionPolicy Bypass -File .\tools\build-css.ps1
+dotnet build scr/PM2Vault.sln -c Release
+dotnet test scr/PM2Vault.sln --configuration Release --no-build --no-restore</code></pre>
+
+        <h4>Struktura repozytorium</h4>
+        <ul>
+          <li><code>scr\PM2Vault.Domain</code> — model domenowy i lokalizacja.</li>
+          <li><code>scr\PM2Vault.Application</code> — logika aplikacji i interfejsy.</li>
+          <li><code>scr\PM2Vault.Infrastructure</code> — SQLite, usługi i generatory PDF.</li>
+          <li><code>scr\PM2Vault.Presentation</code> — powłoka WPF, komponenty Blazor i zasoby UI.</li>
+          <li><code>scr\PM2Vault.Tests</code> — testy; <code>tools</code> — narzędzia budowania CSS.</li>
+          <li><code>docs</code> — dokumentacja techniczna; <code>PM2Vault_Installer.iss</code> i <code>build-installer.ps1</code> — konfiguracja i budowanie instalatora.</li>
+        </ul>
+
+        <h4>Lokalne style interfejsu v2.0</h4>
+        <p>Style w <code>scr\PM2Vault.Presentation\Styles\app.css</code> kompiluje Tailwind Standalone CLI dla Windows x64, bez Node.js:</p>
+        <pre><code>powershell -ExecutionPolicy Bypass -File .\tools\build-css.ps1</code></pre>
+        <p>Przy pierwszym uruchomieniu skrypt pobiera najnowsze oficjalne wydanie CLI z GitHub do ignorowanego <code>tools\tailwindcss.exe</code>. Kolejne uruchomienia działają bez sieci; usunięcie tego pliku pozwala pobrać nowsze wydanie. Skanowane są pliki <code>.razor</code> i <code>.html</code> projektu Presentation z pominięciem <code>bin</code> i <code>obj</code>. Po zmianie klas lub stylów uruchom skrypt ponownie i dołącz wynikowy, zminifikowany <code>scr\PM2Vault.Presentation\wwwroot\css\app.css</code> do zmian w repozytorium. Zwykły <code>dotnet build</code> korzysta z zapisanego CSS i nie pobiera narzędzi.</p>
+        <p>Font Inter Variable jest dostarczany lokalnie w <code>scr\PM2Vault.Presentation\wwwroot\fonts\InterVariable.woff2</code> na licencji SIL OFL 1.1 (<code>scr\PM2Vault.Presentation\wwwroot\fonts\OFL.txt</code>); interfejs nie wymaga CDN ani Google Fonts.</p>
+
+        <h4>Budowanie instalatora</h4>
+        <p>Wymagany jest dodatkowo Inno Setup 6 z kompilatorem <code>ISCC.exe</code>:</p>
+        <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\build-installer.ps1</code></pre>
+        <p>Skrypt publikuje samodzielną aplikację Windows x64 i tworzy instalator <code>installer_output\StrataPM_Setup_v2.0.exe</code>. Opcjonalny parametr <code>-Version</code> ustawia wersję aplikacji, nazwę instalatora i jego metadane; przy bezpośrednim użyciu ISCC należy przekazać zarówno <code>MyAppVersion</code>, jak i czteroczłonowy <code>MyAppVersionInfo</code>.</p>
+      </details>
+    </section>
+
+    <!-- ENGLISH -->
+    <section id="english" lang="en">
+      <h2>English</h2>
+
+      <h3>Leave scattered spreadsheets and manual boardroom slides behind</h3>
+      <p>
+        Delivering a capital investment project usually means juggling a budget workbook, a separate risk log, change requests buried in emails, and hours spent assembling a consistent status report for the steering committee. <strong>StrataPM</strong> brings the entire project lifecycle into one focused Windows desktop application — built around the open <strong>PM²</strong> methodology and <em>Management by Exception</em> principles, ready to use in seconds with no accounts, no subscriptions, and no sensitive company figures leaving your computer.
+      </p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <strong>10-Second Executive Overview</strong>
+          A single <em>Boardroom One-Pager</em> surfaces project health, top risks, active blockers, and upcoming milestones at a glance — ready to export as a print-ready A3 PDF.
+        </div>
+        <div class="card">
+          <strong>Practical CAPEX Budget Control</strong>
+          Build a structured Cost Breakdown Structure (CBS), track monthly execution and commitments, and monitor contingency burn rate before overruns catch leadership off guard.
+        </div>
+        <div class="card">
+          <strong>Traceable Decisions &amp; Changes</strong>
+          Every change request, issue, action, and formal decision keeps a clear history and owner — so you always know <em>what</em> changed, <em>why</em>, and at what cost.
+        </div>
+        <div class="card">
+          <strong>100% Local &amp; Private</strong>
+          No external cloud, no logins, no vendor lock-in. Your budgets, baselines, and reports stay strictly on your machine in a single SQLite database, backed up automatically on startup.
+        </div>
+      </div>
+
+      <p><strong>Who is StrataPM built for?</strong></p>
+      <ul>
+        <li><strong>CAPEX &amp; Engineering Project Managers</strong> looking for a fast, structured daily workspace to stay on top of budget, milestones, risks, and scope changes.</li>
+        <li><strong>Engineering Managers, Operations Leaders &amp; PMO Leads</strong> who need an instant portfolio-wide view without deploying heavy enterprise software.</li>
+        <li><strong>Teams following the open PM² methodology and Stage-Gate governance</strong>, looking for consistent, versioned project documentation from Business Case to Project-End Report.</li>
+      </ul>
+
+      <blockquote>
+        <strong>Quick start:</strong> Download <code>StrataPM_Setup_v2.0.exe</code> from <a href="https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/releases/tag/2.0.0"><strong>Releases</strong></a>, install without administrator privileges, and set up your first project in under a minute.
+      </blockquote>
+
+      <h3>Key Features</h3>
+      <ul>
+        <li><strong>Start Hub &amp; Management by Exception</strong>: quick access to recent projects, a four-phase PM² lifecycle overview, and an operational <em>Management by Exception</em> guide; the start screen can be toggled on or off in Settings.</li>
+        <li><strong>Executive Portfolio View &amp; Annual CAPEX</strong>: project search, filtering, and archiving with active portfolio aggregation calculated separately per currency (never mixing currencies). Includes RAG distribution, escalation counts, annual CAPEX summary, and A3 Landscape Portfolio PDF export (larger portfolios automatically span multiple pages). Every new project is initialized with a draft Project Charter v1.</li>
+        <li><strong>Executive Dashboard — Boardroom One-Pager</strong>: designed for a 10-second executive review, featuring the PM² phase bar, dynamic escalation strip, RAG delta and trend relative to the previous frozen review or report, budget and contingency tracking, Change Request (CR) funnel, top risks with EMV, open issues (ISS), and a Milestone Radar. Supports direct drill-down into modules and A3 Landscape PDF export.</li>
+        <li><strong>Stage-Gate Decision Gates (FEL)</strong>: validates readiness of initiating and planning artifacts (including the budget plan), confirms no open critical issues remain, and checks for a Project-End Report prior to closing (a draft is sufficient). Unmet criteria can be consciously bypassed (<em>override</em>) with mandatory justification and an optional linked <code>DEC-</code> decision. Phase transitions and overrides are tracked in history and persisted together with the gate review in a single transaction.</li>
+        <li><strong>Business Case Validity</strong>: automatically compares <em>Target CAPEX</em> and <em>Target Go-Live</em> against the current EAC forecast and schedule, displaying <em>Valid</em>, <em>At Risk</em>, or <em>Revalidation Required</em> status.</li>
+        <li><strong>Budget &amp; Cost Control (CBS)</strong>: hierarchical Cost Breakdown Structure (CBS), monthly cash-flow planning with sum validation, a dedicated Contingency Reserve with burn-rate monitoring, and execution reviews comparing physical vs. financial progress as well as Original vs. Current Baseline. A shared currency display scale (e.g., <code>PLN</code> / <code>kPLN</code>) synchronizes across CBS tables, status summaries, and review history.</li>
+        <li><strong>RAID Logs &amp; Change Control</strong>:
+          <ul>
+            <li><strong>Risks</strong>: scoring matrix and optional EMV valuation compared against remaining contingency; direct risk-to-issue materialization from the log with confirmation.</li>
+            <li><strong>Issues (<code>ISS-</code>), Actions &amp; Decisions (<code>DEC-</code>)</strong>: tracking of blockers, due dates, and formal resolutions; updates to decisions preserve version history.</li>
+            <li><strong>Change Requests (<code>CR-</code>)</strong>: cost and schedule impact, <em>Pending Exposure</em>, status distribution bar, and cross-links to risks and decisions visible directly in the logs.</li>
+          </ul>
+        </li>
+        <li><strong>PM² Artifacts &amp; Reporting</strong>: Project Charter, Business Case, Project Handbook, and Project Work Plan follow a structured draft → freeze (SHA-256) → new version lifecycle. Periodic Progress Reports and Project-End Reports support draft editing, freezing, and PDF export; Periodic Reports include a structured budget summary and a Business Case validity box. Periodic reports are created separately per reporting period; the UI does not create multiple versions of the Project-End Report. QuestPDF exports use A3 Landscape layouts with the Lato typeface (select documents also utilize standard Windows system fonts).</li>
+        <li><strong>Governance &amp; Roles</strong>: management of project roles and milestones with a dedicated Governance PDF report.</li>
+      </ul>
+
+      <blockquote>
+        <strong>Integrity note:</strong> A SHA-256 seal detects content changes relative to the stored hash, but it is not a digital signature — anyone with direct access to the database file could alter data and recompute the hash. Freezing a planning artifact does not constitute formal approval.
+      </blockquote>
+
+      <h3>Installation &amp; Security</h3>
+      <p>
+        Requires <strong>Windows 10 or 11 (x64)</strong> and <strong>Microsoft Edge WebView2 Runtime</strong> (preinstalled on modern Windows). The installer packages the application as <em>self-contained</em>, so a separate .NET 8 Desktop Runtime installation is not required. Running a framework-dependent build additionally requires .NET 8 Desktop Runtime.
+      </p>
+      <ol>
+        <li>Download <code>StrataPM_Setup_v2.0.exe</code> from <a href="https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/releases/tag/2.0.0"><strong>Releases</strong></a>.</li>
+        <li>Before running the installer, verify its SHA-256 checksum against the hash published with the release. In PowerShell:
+          <pre><code>Get-FileHash .\StrataPM_Setup_v2.0.exe -Algorithm SHA256</code></pre>
+        </li>
+        <li>Launch the installer, accept the license agreement, and follow the wizard. Installation does not require administrator privileges by default. Choose a local data folder outside cloud synchronization; the default path is <code>%LocalAppData%\PM2Vault</code>.</li>
+      </ol>
+
+      <h4>Security Scanning (VirusTotal) &amp; Windows SmartScreen</h4>
+      <p>The <code>StrataPM_Setup_v2.0.exe</code> installer has been scanned with <strong>VirusTotal</strong> prior to release:</p>
+      <ul>
+        <li><strong>VirusTotal Report (<code>StrataPM_Setup_v2.0.exe</code>):</strong> <a href="https://www.virustotal.com/gui/file/718a3ba6e6a2ed0d021d1e1e924eaef4bf9db61d29245945c5dc1ab60910794b?nocache=1" target="_blank" rel="noopener">View scan report</a></li>
+        <li><strong>SHA-256:</strong> <code>718a3ba6e6a2ed0d021d1e1e924eaef4bf9db61d29245945c5dc1ab60910794b</code></li>
+      </ul>
+      <p>
+        Because the application is currently distributed without a commercial Code Signing certificate, Windows SmartScreen may show an <em>"Unknown publisher"</em> warning, and occasional heuristic engines on VirusTotal may flag false positives common to unsigned Inno Setup / .NET binaries. After verifying the download source, the VirusTotal report, and the SHA-256 checksum, select <strong>More info → Run anyway</strong>.
+      </p>
+
+      <h3>Local Data &amp; Backups</h3>
+      <p>
+        Existing SQLite databases are upgraded automatically in a backward-compatible, idempotent manner without deleting user data. On startup, the application copies the existing database into the <code>Backups</code> subfolder of the selected data directory (retaining up to seven copies); uninstalling the app does not delete your database. Maintain regular independent backups. Backups may be archived in OneDrive, but the active database must remain outside cloud-synced folders and must not be opened simultaneously on multiple machines, as OneDrive does not support concurrent database access.
+      </p>
+      <p>
+        Settings displays database paths, backups, version details, and licenses, and allows changing the UI language and data directory. A new data directory is stored in <code>settings.json</code> and takes effect after restart; existing files are not moved automatically. User-entered text, database values, and integrity seals are not automatically translated. Settings read/write errors are logged to <code>System.Diagnostics.Trace</code>.
+      </p>
+
+      <h3>License &amp; Disclaimers</h3>
+      <p>
+        StrataPM is distributed as <strong>Freeware (EULA)</strong>: free of charge for personal, educational, and commercial use, with no right to resell or modify the binaries. Full terms, including conditions for free redistribution, are detailed in <a href="https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/blob/main/LICENSE.txt">LICENSE.txt</a>. Third-party open-source component licenses are listed in <a href="https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/blob/main/THIRD-PARTY-NOTICES.txt">THIRD-PARTY-NOTICES.txt</a>.
+      </p>
+
+      <h4>PM² Methodology Notice</h4>
+      <p>
+        Attribution: <em>PM² Project Management Methodology Guide</em>, European Commission, © European Union. PM² methodology materials are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. StrataPM is an independent product of <strong>PM Engineering Tools</strong> and is not affiliated with, endorsed by, or sponsored by the European Union, the European Commission, or the Centre of Excellence in PM² (CoEPM²).
+      </p>
+      <p>The software is provided "as is", without warranty of any kind, as set forth in the EULA.</p>
+
+      <h3>Contact</h3>
+      <p>Bug reports and questions can be sent to <a href="mailto:pm2vault@outlook.com">pm2vault@outlook.com</a>.</p>
+
+      <details>
+        <summary>Technical Details, Local UI Styles &amp; Building from Source (for developers)</summary>
+        <h4>Stack &amp; Building</h4>
+        <p>Tech stack: .NET 8, WPF, Blazor Hybrid (<code>BlazorWebView</code>), Tailwind CSS, Entity Framework Core, SQLite, QuestPDF, and Inno Setup 6. Building and running tests requires Windows and the .NET 8 SDK. From the repository root, execute:</p>
+        <pre><code>powershell -ExecutionPolicy Bypass -File .\tools\build-css.ps1
+dotnet build scr/PM2Vault.sln -c Release
+dotnet test scr/PM2Vault.sln --configuration Release --no-build --no-restore</code></pre>
+
+        <h4>Repository Layout</h4>
+        <ul>
+          <li><code>scr\PM2Vault.Domain</code> — domain model and localization resources.</li>
+          <li><code>scr\PM2Vault.Application</code> — application logic and interfaces.</li>
+          <li><code>scr\PM2Vault.Infrastructure</code> — SQLite persistence, services, and PDF generators.</li>
+          <li><code>scr\PM2Vault.Presentation</code> — WPF host, Blazor components, and UI assets.</li>
+          <li><code>scr\PM2Vault.Tests</code> — automated test suite; <code>tools</code> — CSS build tooling.</li>
+          <li><code>docs</code> — technical documentation; <code>PM2Vault_Installer.iss</code> and <code>build-installer.ps1</code> — installer configuration and build script.</li>
+        </ul>
+
+        <h4>Local UI Styles (v2.0)</h4>
+        <p>Styles in <code>scr\PM2Vault.Presentation\Styles\app.css</code> are compiled using Tailwind Standalone CLI for Windows x64, with no Node.js required:</p>
+        <pre><code>powershell -ExecutionPolicy Bypass -File .\tools\build-css.ps1</code></pre>
+        <p>On first run, the script downloads the latest official CLI release from GitHub into the git-ignored <code>tools\tailwindcss.exe</code>. Subsequent runs work offline; deleting this file forces a newer release download. The script scans <code>.razor</code> and <code>.html</code> files in the Presentation project (excluding <code>bin</code> and <code>obj</code>). After modifying classes or styles, rerun the script and commit the generated minified <code>scr\PM2Vault.Presentation\wwwroot\css\app.css</code>. Standard <code>dotnet build</code> uses the precompiled CSS and does not download external tools.</p>
+        <p>The Inter Variable font is bundled locally at <code>scr\PM2Vault.Presentation\wwwroot\fonts\InterVariable.woff2</code> under the SIL OFL 1.1 license (<code>scr\PM2Vault.Presentation\wwwroot\fonts\OFL.txt</code>); the UI requires no CDN or Google Fonts.</p>
+
+        <h4>Building the Installer</h4>
+        <p>Building the installer additionally requires Inno Setup 6 (<code>ISCC.exe</code>):</p>
+        <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\build-installer.ps1</code></pre>
+        <p>The script publishes a self-contained Windows x64 application and outputs <code>installer_output\StrataPM_Setup_v2.0.exe</code>. The optional <code>-Version</code> parameter sets the application version, installer filename, and metadata; when invoking <code>ISCC</code> directly, pass both <code>MyAppVersion</code> and the four-part <code>MyAppVersionInfo</code>.</p>
+      </details>
+    </section>
+
+    <footer>
+      © 2026 Michał Dębek · <strong>PM Engineering Tools</strong> · <a href="mailto:pm2vault@outlook.com">pm2vault@outlook.com</a>
+    </footer>
+  </main>
 </body>
 </html>
