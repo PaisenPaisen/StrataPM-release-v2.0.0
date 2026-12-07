@@ -17,7 +17,7 @@
 
 <br/>
 
-**[Pobierz StrataPM v2.0 (Windows)](https://github.com/TWOJ_LOGIN/StrataPM/releases/latest)** &nbsp;·&nbsp; **[Polski](#polski)** &nbsp;·&nbsp; **[English](#english)**
+**[Pobierz StrataPM v2.0 (Windows)](https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/releases/tag/2.0.0)** &nbsp;·&nbsp; **[Polski](#polski)** &nbsp;·&nbsp; **[English](#english)**
 
 <br/>
 
