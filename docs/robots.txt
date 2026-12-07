@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://paisenpaisen.github.io/StrataPM-release-v2.0.0/sitemap.xml
