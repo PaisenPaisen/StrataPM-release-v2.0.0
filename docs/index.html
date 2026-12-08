@@ -42,6 +42,104 @@
   }
   </script>
 
+  <!-- Schema.org FAQPage for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is StrataPM truly free, and can we request paid customization for our company?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, the standard release of StrataPM is 100% free (Freeware license) for personal, educational, and commercial use, with no project limits or hidden subscriptions. Paid customization on request (custom branding on PDF reports, additional CBS fields, custom Stage-Gate criteria) is available by contacting pm2vault@outlook.com."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can the application be translated into languages other than English and Polish?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Out of the box, StrataPM supports English and Polish. Additional language packs (such as German, French, Spanish, or Czech), including localized PDF report templates, can be delivered as a paid service."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does 100% local (offline-first) operation work, and why does it enable fast deployment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "StrataPM installs directly on your Windows machine without administrator rights and stores all project records in a local SQLite database. This bypasses IT security reviews, cloud compliance audits, and SaaS procurement cycles, keeping sensitive CAPEX figures strictly on your machine."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does StrataPM compare to paid online platforms (Jira, Asana, MS Project) and Excel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Unlike Excel, StrataPM provides structured data integrity, automated CBS budget validation, full change traceability, and one-click A3 PDF reports. Unlike agile SaaS tools (Jira, Asana, Monday), it is purpose-built for capital investments with CBS, Contingency burn-rate tracking, and Stage-Gate (FEL) governance—at zero licensing cost."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who is StrataPM actually built for?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "StrataPM is designed for CAPEX and Engineering Project Managers, Engineering Managers, Production and Operations Leaders, Maintenance Leads, and PMO Leads in manufacturing, pharmaceuticals, energy, and logistics."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the most common real-world usage scenarios?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Common scenarios include standardizing CAPEX governance across a company using one PM²-based standard, rapid deployment for a single critical project without waiting for IT procurement, and maintaining a verifiable audit trail (CR-, DEC-, SHA-256 frozen reports) for Steering Committees."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does StrataPM replace Microsoft Teams, Outlook, or our corporate file server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. StrataPM does not duplicate chat or file storage. It acts as a focused Single Source of Truth for project governance, budget, and decisions, exporting A3 PDF reports ready to share through Teams, email, or SharePoint."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to know the PM² methodology to use StrataPM?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. While built on the European Commission's open PM² framework, the workflow is intuitive and immediately familiar to anyone using PMI (PMBOK), PRINCE2, or internal corporate CAPEX procedures."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can multiple users edit the same database at the same time?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "StrataPM is intentionally built as a lightweight, single-user desktop cockpit. Collaboration happens via A3 PDF reports, and the SQLite database file can be handed over to another Project Manager, though it should not be opened concurrently on multiple machines via synced cloud folders."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens to my data during software updates or when switching computers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Newer releases upgrade existing SQLite schemas automatically without deleting data, and the app creates an automatic backup on every startup (up to 7 copies). Switching PCs only requires copying the open SQLite database file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are there hidden project limits, telemetry, or admin-rights requirements? What about macOS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "There are no project or budget limits and zero telemetry. By default, the installer does not require Windows administrator rights. StrataPM is currently available exclusively for Windows 10/11 (64-bit); macOS and Linux are not currently supported."
+        }
+      }
+    ]
+  }
+  </script>
+  
   <style>
     :root {
       --navy: #1e3a8a;
@@ -326,6 +424,87 @@
       color: var(--slate-600);
     }
 
+/* FAQ Accordion */
+    .faq-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 32px 0 14px;
+    }
+
+    .faq-header h3 {
+      margin: 0;
+    }
+
+    .faq-switch {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .faq-item {
+      margin-top: 0;
+      padding: 12px 16px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      transition: border-color 0.15s ease;
+    }
+
+    .faq-item:hover {
+      border-color: var(--navy);
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--slate-900);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary {
+      margin-bottom: 10px;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-answer {
+      color: var(--slate-700);
+      font-size: 0.96rem;
+    }
+
+    .faq-answer p:last-child,
+    .faq-answer ul:last-child {
+      margin-bottom: 0;
+    }
+    
     @media (max-width: 720px) {
       .container { padding: 24px 16px 48px; }
       .hero h1 { font-size: 2rem; }
@@ -353,6 +532,7 @@
         <a class="btn-primary" href="https://github.com/PaisenPaisen/StrataPM-release-v2.0.0/releases/tag/2.0.0">Pobierz / Download StrataPM v2.0 (Windows)</a>
         <a class="btn-secondary" href="#polski">Polski</a>
         <a class="btn-secondary" href="#english">English</a>
+        <a class="btn-secondary" href="#faq-pl">FAQ</a>
         <a class="btn-secondary" href="https://github.com/PaisenPaisen/StrataPM-release-v2.0.0">GitHub Repo</a>
       </div>
 
@@ -472,7 +652,105 @@
         Atrybucja: <em>PM² Project Management Methodology Guide</em>, Komisja Europejska (European Commission), © Unia Europejska (European Union). Materiały metodyki PM² są udostępniane na licencji <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Uznanie autorstwa 4.0 Międzynarodowa (CC BY 4.0)</a>. StrataPM jest niezależnym produktem <strong>PM Engineering Tools</strong>; nie jest powiązany z Unią Europejską, Komisją Europejską ani CoEPM², ani przez nie zatwierdzony lub sponsorowany.
       </p>
       <p>Oprogramowanie jest dostarczane bez gwarancji, zgodnie z warunkami EULA.</p>
+<div id="faq-pl" class="faq-header">
+        <h3>Najczęstsze pytania (FAQ)</h3>
+        <a class="faq-switch" href="#faq-en">English FAQ →</a>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>1. Czy StrataPM jest naprawdę darmowy i czy można zamówić jego personalizację pod konkretną firmę?</summary>
+          <div class="faq-answer">
+            <p>Tak — standardowa wersja StrataPM jest w 100% darmowa (licencja Freeware) również do użytku komercyjnego w firmach, bez limitu projektów i ukrytych abonamentów. Jeśli jednak Twoja organizacja potrzebuje dopasowania narzędzia do wewnętrznych procedur (np. własnego logo i układu raportów PDF, dodatkowych pól w strukturze CBS, niestandardowych bramek Stage-Gate czy dedykowanych słowników), istnieje możliwość <strong>odpłatnej personalizacji na zlecenie</strong>. W sprawie wyceny wystarczy napisać na <a href="mailto:pm2vault@outlook.com">pm2vault@outlook.com</a>.</p>
+          </div>
+        </details>
 
+        <details class="faq-item">
+          <summary>2. Czy aplikację można przetłumaczyć na inne języki niż polski i angielski?</summary>
+          <div class="faq-answer">
+            <p>Standardowo interfejs wspiera język polski i angielski. Architektura programu jest jednak w pełni przygotowana do lokalizacji — dla międzynarodowych zakładów i grup kapitałowych istnieje możliwość <strong>odpłatnego przygotowania wersji językowej na zlecenie</strong> (np. niemieckiej, francuskiej, hiszpańskiej czy czeskiej), wraz z dopasowaniem szablonów wydruków PDF.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>3. Na czym polega lokalne działanie (offline-first) i dlaczego pozwala wdrożyć program w kilka minut?</summary>
+          <div class="faq-answer">
+            <p>StrataPM instaluje się wyłącznie na komputerze użytkownika (bez uprawnień administratora) i zapisuje dane w lokalnym pliku bazy SQLite. Dzięki temu <strong>omijasz wielomiesięczne procedury działów IT, bezpieczeństwa informacji (InfoSec) i zakupów</strong>, które zwykle blokują wdrażanie narzędzi chmurowych SaaS. Poufne budżety CAPEX, oferty dostawców i ryzyka nigdy nie opuszczają firmowego komputera ani sieci wewnętrznej — program jest gotowy do pracy 2 minuty po pobraniu.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>4. W czym StrataPM radzi sobie lepiej niż płatne systemy online (Jira, Asana, MS Project) czy Excel?</summary>
+          <div class="faq-answer">
+            <ul>
+              <li><strong>Względem Excela:</strong> Arkusze kalkulacyjne łatwo się psują, gubią historię zmian i wymagają godzin ręcznego przeklejania danych przed każdym komitetem sterującym. StrataPM daje spójną bazę, automatyczną walidację budżetu (CBS), ślad decyzyjny i gotowy raport PDF A3 jednym kliknięciem.</li>
+              <li><strong>Względem narzędzi IT/SaaS (Jira, Asana, Monday):</strong> Popularne platformy online projektowano pod sprinty programistyczne, a nie inwestycje przemysłowe — brakuje im kontroli rezerwy budżetowej (<em>Contingency</em>), bramek Stage-Gate (FEL) i ustrukturyzowanego raportowania CAPEX.</li>
+              <li><strong>Względem ciężkich systemów korporacyjnych (PPM):</strong> Wdrożenie dużych platform kosztuje dziesiątki tysięcy euro i wymaga miesięcy konfiguracji. StrataPM dostarcza 90% realnej wartości zarządczej bez kosztu licencji i krzywej uczenia się.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>5. Do kogo tak naprawdę skierowany jest StrataPM?</summary>
+          <div class="faq-answer">
+            <p>Narzędzie powstało z myślą o praktykach prowadzących realne inwestycje — nie tylko pełnoetatowych Project Managerach, ale przede wszystkim o <strong>kierownikach działów inżynieryjnych, produkcji, utrzymania ruchu, inwestycji (CAPEX) oraz liderach PMO</strong> w przemyśle, farmacji, energetyce i logistyce. Sprawdzi się wszędzie tam, gdzie liczy się konkretna kontrola pieniędzy, terminów i decyzji, a nie utrzymywanie rozbudowanej biurokracji.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>6. Jakie są najczęstsze scenariusze zastosowania StrataPM w firmie?</summary>
+          <div class="faq-answer">
+            <ul>
+              <li><strong>Ujednolicenie standardu CAPEX w całej firmie:</strong> Zamiast dziesięciu różnych szablonów Excela na dziesięciu projektach, wszyscy kierownicy pracują w jednym prostym standardzie (opartym na PM²), a zarząd dostaje co miesiąc identyczne, czytelne raporty A3 dla całego portfela.</li>
+              <li><strong>Szybki start jednego krytycznego projektu:</strong> Musisz od jutra uporządkować duży projekt inwestycyjny bez czekania na zgodę IT na zakup oprogramowania. Instalujesz StrataPM i w godzinę masz gotowy Charter, budżet CBS, rejestr ryzyk i pierwszy plan raportowania.</li>
+              <li><strong>Przygotowanie do audytu lub komitetu sterującego:</strong> Rejestry <code>CR-</code>, <code>DEC-</code> oraz zamrażane raporty z sumą SHA-256 zapewniają pełną rozliczalność (<em>traceability</em>) — kto i kiedy zatwierdził zmianę zakresu, dlaczego przesunięto termin i jak zużywano rezerwę.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>7. Czy StrataPM zastępuje Microsoft Teams, Outlooka lub firmowy serwer plików?</summary>
+          <div class="faq-answer">
+            <p>Nie — i jest to świadoma decyzja projektowa. Większość firm ma już świetnie działające narzędzia do komunikacji (Teams, e-mail) i przechowywania dokumentacji technicznej (SharePoint, dysk sieciowy). StrataPM nie dubluje czatów ani repozytoriów plików — pełni rolę <strong>jednego, uporządkowanego kokpitu zarządczego (Single Source of Truth)</strong> dla budżetu, harmonogramu, ryzyk i decyzji, z którego w sekundę eksportujesz gotowy raport PDF do wysłania mailem lub pokazania na spotkaniu.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>8. Czy muszę znać metodykę PM², żeby korzystać ze StrataPM?</summary>
+          <div class="faq-answer">
+            <p>Nie. Choć struktura programu bazuje na otwartym standardzie PM² Komisji Europejskiej, interfejs prowadzi użytkownika krok po kroku w sposób intuicyjny — bez żargonu i zbędnej teorii. Jeśli prowadzisz projekty według <strong>PMI (PMBOK), PRINCE2</strong> lub własnych procedur firmowych, od razu odnajdziesz tu znane elementy: kartę projektu (Charter), budżet (CBS), harmonogram, rejestry RAID i bramki decyzyjne Stage-Gate.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>9. Czy kilka osób może pracować jednocześnie na jednej bazie danych?</summary>
+          <div class="faq-answer">
+            <p>StrataPM jest celowo zaprojektowany jako <strong>lekki, jednostanowiskowy kokpit (single-user)</strong> — nie wymaga serwera bazodanowego ani administracji kontami. Współpraca z zespołem i zarządem odbywa się poprzez gotowe raporty PDF A3, a w razie potrzeby całą bazę projektu można bezpiecznie przekazać innemu PM-owi (plik SQLite). Ważne: bieżącej bazy nie należy otwierać jednocześnie na dwóch komputerach przez współdzielony folder OneDrive/SharePoint.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>10. Co stanie się z moimi projektami przy aktualizacji programu lub zmianie komputera?</summary>
+          <div class="faq-answer">
+            <ul>
+              <li><strong>Aktualizacje:</strong> nowsze wersje StrataPM automatycznie i bezpiecznie aktualizują strukturę istniejącej bazy SQLite bez usuwania danych, a przy każdym uruchomieniu program tworzy automatyczną kopię zapasową (ostatnie 7 kopii).</li>
+              <li><strong>Zmiana komputera:</strong> wystarczy skopiować plik bazy danych na nowy komputer i wskazać jego folder w Ustawieniach.</li>
+              <li><strong>Brak uzależnienia (No Vendor Lock-in):</strong> baza to standardowy, otwarty plik SQLite, który w każdej chwili możesz odczytać dowolnym narzędziem bazodanowym, a wszystkie dokumenty i raporty eksportujesz do uniwersalnego formatu PDF.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>11. Czy są jakieś ukryte limity, telemetria lub wymóg uprawnień administratora? Czy jest wersja na Mac?</summary>
+          <div class="faq-answer">
+            <ul>
+              <li><strong>Brak limitów i „haczyków”:</strong> możesz prowadzić nieograniczoną liczbę projektów, pozycji budżetowych (CBS), walut i raportów.</li>
+              <li><strong>Zero telemetrii:</strong> aplikacja nie łączy się z internetem, nie wymaga logowania i nie wysyła żadnych statystyk użytkowania ani danych projektowych.</li>
+              <li><strong>Instalacja bez admina:</strong> instalator domyślnie instaluje program w profilu użytkownika, więc na większości służbowych laptopów z <strong>Windows 10/11 (64-bit)</strong> nie potrzebujesz uprawnień administratora IT.</li>
+              <li><strong>System operacyjny:</strong> obecnie aplikacja jest dostępna wyłącznie dla systemu Windows (natywne WPF + Blazor Hybrid); wersja na macOS/Linux nie jest obecnie wspierana.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
       <h3>Kontakt</h3>
       <p>Błędy i pytania można zgłaszać pod adresem <a href="mailto:pm2vault@outlook.com">pm2vault@outlook.com</a>.</p>
 
@@ -609,7 +887,105 @@ dotnet test scr/PM2Vault.sln --configuration Release --no-build --no-restore</co
         Attribution: <em>PM² Project Management Methodology Guide</em>, European Commission, © European Union. PM² methodology materials are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. StrataPM is an independent product of <strong>PM Engineering Tools</strong> and is not affiliated with, endorsed by, or sponsored by the European Union, the European Commission, or the Centre of Excellence in PM² (CoEPM²).
       </p>
       <p>The software is provided "as is", without warranty of any kind, as set forth in the EULA.</p>
+<div id="faq-en" class="faq-header">
+        <h3>Frequently Asked Questions (FAQ)</h3>
+        <a class="faq-switch" href="#faq-pl">← Polski FAQ</a>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>1. Is StrataPM truly free, and can we request paid customization for our company?</summary>
+          <div class="faq-answer">
+            <p>Yes — the standard release of StrataPM is 100% free (Freeware license) for personal, educational, and commercial use, with no project limits or hidden subscriptions. If your organization requires tailored adaptations — such as custom corporate branding on PDF reports, additional CBS fields, custom Stage-Gate criteria, or workflow adjustments — <strong>paid customization is available on request</strong>. Reach out to <a href="mailto:pm2vault@outlook.com">pm2vault@outlook.com</a> to discuss your requirements.</p>
+          </div>
+        </details>
 
+        <details class="faq-item">
+          <summary>2. Can the application be translated into languages other than English and Polish?</summary>
+          <div class="faq-answer">
+            <p>Out of the box, the interface supports English and Polish. Because the application is built with localization in mind, <strong>additional language packs</strong> (e.g., German, French, Spanish, or Czech) — including localized PDF report templates — can be delivered as a <strong>paid service</strong> for international plants and corporate groups.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>3. How does 100% local (offline-first) operation work, and why does it enable fast deployment?</summary>
+          <div class="faq-answer">
+            <p>StrataPM installs directly on your Windows machine (no administrator rights required) and stores all project records in a local SQLite database. This lets you <strong>bypass months of IT security reviews (InfoSec), cloud compliance audits, and SaaS procurement cycles</strong>. Sensitive CAPEX figures, vendor quotes, and project risks never leave your computer or corporate network — you can go from download to active project tracking in under two minutes.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>4. How does StrataPM compare to paid online platforms (Jira, Asana, MS Project) and Excel?</summary>
+          <div class="faq-answer">
+            <ul>
+              <li><strong>Compared to Excel:</strong> Spreadsheets break easily, lose decision history, and consume hours of manual slide-building before every Steering Committee. StrataPM provides structured data integrity, automated CBS budget validation, full change traceability, and one-click A3 PDF executive reports.</li>
+              <li><strong>Compared to online SaaS tools (Jira, Asana, Monday):</strong> Most cloud tools are built for agile software sprints rather than capital investments — they lack structured Cost Breakdown Structures (CBS), Contingency burn-rate tracking, and Stage-Gate (FEL) governance.</li>
+              <li><strong>Compared to heavy enterprise PPM suites:</strong> Enterprise platforms cost tens of thousands of euros and take months to roll out. StrataPM delivers 90% of practical governance value with zero licensing cost and minimal learning curve.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>5. Who is StrataPM actually built for?</summary>
+          <div class="faq-answer">
+            <p>StrataPM is designed for hands-on practitioners delivering real-world investments — not only dedicated Project Managers, but especially <strong>Engineering Managers, Production &amp; Operations Managers, Maintenance Leads, CAPEX Engineers, and PMO Leads</strong> in manufacturing, pharmaceuticals, energy, and logistics. It fits teams that need disciplined control over budgets, timelines, and decisions without administrative overhead.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>6. What are the most common real-world usage scenarios?</summary>
+          <div class="faq-answer">
+            <ul>
+              <li><strong>Standardizing CAPEX governance across a company:</strong> Replace ten incompatible spreadsheets across ten projects with one clean PM²-based standard, giving leadership consistent, comparable A3 executive reports across the entire portfolio.</li>
+              <li><strong>Rapid deployment for a single critical project:</strong> Need to bring structure to a major investment starting tomorrow without waiting for IT software procurement? Install StrataPM and set up your Charter, CBS budget, RAID log, and reporting baseline in under an hour.</li>
+              <li><strong>Steering Committee &amp; audit readiness:</strong> When leadership or auditors ask <em>why</em> a budget shifted or <em>who</em> approved a scope change, linked <code>CR-</code> and <code>DEC-</code> logs along with SHA-256 frozen reports provide a clear, verifiable audit trail.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>7. Does StrataPM replace Microsoft Teams, Outlook, or our corporate file server?</summary>
+          <div class="faq-answer">
+            <p>No — by design. Organizations already rely on established tools for communication (Teams, email) and technical document storage (SharePoint, network drives). Rather than duplicating chat or file storage, StrataPM serves as your focused <strong>Single Source of Truth for project governance, budget, and decisions</strong>, generating crisp A3 PDF reports ready to share through your existing workplace channels.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>8. Do I need to know the PM² methodology to use StrataPM?</summary>
+          <div class="faq-answer">
+            <p>No. While the structure is built on the European Commission's open PM² framework, the workflow is intuitive and practical — free of academic jargon. If you work with <strong>PMI (PMBOK), PRINCE2</strong>, or internal corporate CAPEX procedures, you will immediately recognize the core building blocks: Project Charter, CBS budget, milestones, RAID logs, and Stage-Gate reviews.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>9. Can multiple users edit the same database at the same time?</summary>
+          <div class="faq-answer">
+            <p>StrataPM is intentionally built as a <strong>lightweight, single-user desktop cockpit</strong> — eliminating database servers, user administration, and sync conflicts. Collaboration with stakeholders and leadership happens via crisp A3 PDF reports, and the project database file can be easily handed over to another Project Manager when needed. Note: the active SQLite database should not be opened concurrently on multiple machines via synced cloud folders (OneDrive/SharePoint).</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>10. What happens to my data during software updates or when switching computers?</summary>
+          <div class="faq-answer">
+            <ul>
+              <li><strong>Safe upgrades:</strong> Newer releases upgrade existing SQLite schemas automatically and non-destructively, and the app creates an automatic backup on every startup (retaining the last 7 copies).</li>
+              <li><strong>Moving to a new PC:</strong> Simply copy your local database file to the new machine and point StrataPM to its folder in Settings.</li>
+              <li><strong>No vendor lock-in:</strong> Your data lives in a standard, open SQLite file that can be queried with any standard database tool, and all governance artifacts export to universal PDF.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>11. Are there hidden project limits, telemetry, or admin-rights requirements? What about macOS?</summary>
+          <div class="faq-answer">
+            <ul>
+              <li><strong>No hidden limits:</strong> Create unlimited projects, CBS budget lines, currencies, and PDF reports.</li>
+              <li><strong>Zero telemetry:</strong> The app requires no internet connection, no account, and transmits zero analytics or project data.</li>
+              <li><strong>No IT admin rights needed:</strong> By default, the installer deploys to the user profile on <strong>Windows 10/11 (64-bit)</strong>, avoiding admin-elevation roadblocks on corporate laptops.</li>
+              <li><strong>Operating system:</strong> StrataPM is currently available exclusively for Windows (native WPF + Blazor Hybrid); macOS and Linux are not currently supported.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
       <h3>Contact</h3>
       <p>Bug reports and questions can be sent to <a href="mailto:pm2vault@outlook.com">pm2vault@outlook.com</a>.</p>
 
